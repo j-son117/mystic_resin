@@ -2,6 +2,7 @@
 
 #include <SDL.h>
 #include <string>
+#include "TileMap.h"
 
 // Game owns the SDL window/renderer and drives the main loop.
 // Later systems (Map, Player, BattleSystem, EventScheduler, SaveManager)
@@ -25,11 +26,25 @@ private:
     void update(float deltaTime);
     void render();
 
+    TileMap m_tileMap;
     SDL_Window*   m_window   = nullptr;
     SDL_Renderer* m_renderer = nullptr;
     bool          m_isRunning = false;
 
-    // Simple placeholder "player" square until the tile/sprite system exists.
-    SDL_Rect m_playerRect { 100, 100, 32, 32 };
-    float    m_moveSpeed = 200.0f; // pixels per second
+    SDL_Rect m_playerRect { 0, 0, TileMap::TILE_SIZE, TileMap::TILE_SIZE };
+
+    // Logical position, in TILES. Collision uses this.
+    int m_tileX = 1;
+    int m_tileY = 1;
+
+    // Movement state
+    bool  m_isMoving = false;
+    int   m_targetTileX = 1;
+    int   m_targetTileY = 1;
+
+    // Visual position, in PIXELS. Slides toward the target tile during a step.
+    float m_pixelX = 1.0f * TileMap::TILE_SIZE;
+    float m_pixelY = 1.0f * TileMap::TILE_SIZE;
+
+    float m_moveSpeed = 128.0f; // pixels per second (4 tiles/sec at 32px tiles)
 };

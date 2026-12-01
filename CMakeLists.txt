@@ -12,6 +12,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 find_package(SDL2 REQUIRED)
 find_package(SDL2_image REQUIRED)
 find_package(SDL2_ttf REQUIRED)
+find_package(nlohmann_json CONFIG REQUIRED)
 
 # ---------------------------------------------------------------------------
 # Source files
@@ -30,6 +31,7 @@ target_link_libraries(${PROJECT_NAME} PRIVATE
     SDL2::SDL2main
     SDL2_image::SDL2_image
     SDL2_ttf::SDL2_ttf
+    nlohmann_json::nlohmann_json
 )
 
 # ---------------------------------------------------------------------------

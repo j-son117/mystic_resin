@@ -18,6 +18,11 @@ class TileMap {
         int heightInTiles() const { return m_height; }
     private:
         SDL_Texture* m_tilesetTexture = nullptr;
-        int m_width;
-        int m_height;
+        int m_tilesetColumns = 0; // how many tiles wide the tileset image is
+        int m_width = 0;   // map width in tiles
+        int m_height = 0;  // map height in tiles
+
+        std::vector<int> m_groundTiles;     // tile index per cell, -1 = empty
+        std::vector<bool> m_collisionTiles; // true = blocked, per cell
+        
 };

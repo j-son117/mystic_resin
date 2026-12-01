@@ -1,6 +1,7 @@
 #include "Game.h"
 #include <SDL_image.h>
 #include <iostream>
+#include <cmath>
 
 Game::Game() = default;
 Game::~Game() { shutdown(); }
@@ -31,8 +32,14 @@ bool Game::init(const std::string& title, int width, int height) {
         m_window, -1,
         SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC
     );
+
     if (!m_renderer) {
         std::cerr << "SDL_CreateRenderer failed: " << SDL_GetError() << "\n";
+        return false;
+    }
+
+    if (!m_tileMap.load(m_renderer, "assets/maps/test_map.tmj")) {
+        std::cerr << "Failed to load test_map.tmj\n";
         return false;
     }
 
@@ -68,21 +75,62 @@ void Game::handleEvents() {
 }
 
 void Game::update(float deltaTime) {
-    // Placeholder free-form movement so you can confirm input + rendering
-    // work end to end. This will be replaced by grid-locked tile movement
-    // once the Map/TileGrid system exists.
-    const Uint8* keys = SDL_GetKeyboardState(nullptr);
-    float distance = m_moveSpeed * deltaTime;
+    // --- Phase 1: if standing still, see whether the player wants to step ---
+    if (!m_isMoving) {
+        const Uint8* keys = SDL_GetKeyboardState(nullptr);
 
-    if (keys[SDL_SCANCODE_UP])    m_playerRect.y -= static_cast<int>(distance);
-    if (keys[SDL_SCANCODE_DOWN])  m_playerRect.y += static_cast<int>(distance);
-    if (keys[SDL_SCANCODE_LEFT])  m_playerRect.x -= static_cast<int>(distance);
-    if (keys[SDL_SCANCODE_RIGHT]) m_playerRect.x += static_cast<int>(distance);
+        int dx = 0;
+        int dy = 0;
+        if      (keys[SDL_SCANCODE_UP])    dy = -1;
+        else if (keys[SDL_SCANCODE_DOWN])  dy =  1;
+        else if (keys[SDL_SCANCODE_LEFT])  dx = -1;
+        else if (keys[SDL_SCANCODE_RIGHT]) dx =  1;
+
+        if (dx != 0 || dy != 0) {
+            int nextX = m_tileX + dx;
+            int nextY = m_tileY + dy;
+
+            if (m_tileMap.isWalkable(nextX, nextY)) {
+                m_targetTileX = nextX;
+                m_targetTileY = nextY;
+                m_isMoving = true;
+            }
+        }
+    }
+
+    // --- Phase 2: if mid-step, slide toward the target tile ---
+    if (m_isMoving) {
+        float targetPixelX = static_cast<float>(m_targetTileX * TileMap::TILE_SIZE);
+        float targetPixelY = static_cast<float>(m_targetTileY * TileMap::TILE_SIZE);
+
+        float remainingX = targetPixelX - m_pixelX;
+        float remainingY = targetPixelY - m_pixelY;
+        float distance   = std::abs(remainingX) + std::abs(remainingY);
+        float step       = m_moveSpeed * deltaTime;
+
+        if (distance <= step) {
+            // Close enough: snap exactly onto the tile and finish the step.
+            m_pixelX = targetPixelX;
+            m_pixelY = targetPixelY;
+            m_tileX  = m_targetTileX;
+            m_tileY  = m_targetTileY;
+            m_isMoving = false;
+        } else {
+            m_pixelX += (remainingX / distance) * step;
+            m_pixelY += (remainingY / distance) * step;
+        }
+    }
+
+    // --- Copy the float pixel position into the rect we draw ---
+    m_playerRect.x = static_cast<int>(m_pixelX);
+    m_playerRect.y = static_cast<int>(m_pixelY);
 }
 
 void Game::render() {
     SDL_SetRenderDrawColor(m_renderer, 34, 139, 34, 255); // grass green background
     SDL_RenderClear(m_renderer);
+
+    m_tileMap.render(m_renderer, 0, 0);
 
     SDL_SetRenderDrawColor(m_renderer, 220, 20, 60, 255); // placeholder player color
     SDL_RenderFillRect(m_renderer, &m_playerRect);
