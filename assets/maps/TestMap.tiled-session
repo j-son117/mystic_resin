@@ -1,0 +1,50 @@
+{
+    "activeFile": "main_world.tmj",
+    "expandedProjectPaths": [
+        "."
+    ],
+    "fileStates": {
+        "": {
+            "scaleInDock": 1
+        },
+        "#TestTileset": {
+            "scaleInDock": 1
+        },
+        "beach.tmj": {
+            "scale": 0.46609375,
+            "selectedLayer": 1,
+            "viewCenter": {
+                "x": 479.51726449882665,
+                "y": 320.7509218907141
+            }
+        },
+        "beach.tmj#TestTileset": {
+            "scaleInDock": 1
+        },
+        "main_world.tmj": {
+            "scale": 0.0567,
+            "selectedLayer": 1,
+            "viewCenter": {
+                "x": 2619.0476190476193,
+                "y": 4259.259259259259
+            }
+        },
+        "main_world.tmj#world": {
+            "scaleInDock": 1
+        }
+    },
+    "last.imagePath": "/Users/jasonvermillion/Desktop/mystic_resin/assets/sprites",
+    "map.height": 512,
+    "map.lastUsedFormat": "json",
+    "map.width": 512,
+    "openFiles": [
+        "main_world.tmj"
+    ],
+    "project": "TestMap.tiled-project",
+    "property.type": "int",
+    "recentFiles": [
+        "main_world.tmj",
+        "beach.tmj"
+    ],
+    "tileset.embedInMap": true
+}

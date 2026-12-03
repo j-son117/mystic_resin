@@ -3,8 +3,9 @@
 #include <SDL.h>
 #include <string>
 #include <vector>
+#include "World.h"
 
-class TileMap {
+class TileMap : public IWorld {
     public:
         static constexpr int TILE_SIZE = 32; // Size of each tile in pixels
         TileMap();
@@ -13,6 +14,10 @@ class TileMap {
         bool load(SDL_Renderer* renderer, const std::string& mapPath);
         void render(SDL_Renderer* renderer, int cameraX, int cameraY) const;
         bool isWalkable(int tileX, int tileY) const;
+
+        // IWorld: pixel-based queries used by the player and projectiles.
+        bool boxBlocksMovement(float cx, float cy, float hw, float hh) const override;
+        bool pointBlocksProjectile(float x, float y) const override;
 
         int widthInTiles() const { return m_width; }
         int heightInTiles() const { return m_height; }
@@ -23,6 +28,7 @@ class TileMap {
         int m_height = 0;  // map height in tiles
 
         std::vector<int> m_groundTiles;     // tile index per cell, -1 = empty
-        std::vector<bool> m_collisionTiles; // true = blocked, per cell
+        std::vector<bool> m_collisionTiles; // true = blocked for WALKING, per cell
+        std::vector<bool> m_sightTiles;     // true = blocks PROJECTILES, per cell
         
 };

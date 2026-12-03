@@ -4,6 +4,8 @@
 #include <fstream>
 #include <iostream>
 #include <filesystem>
+#include <algorithm>
+#include <cmath>
 
 using json = nlohmann::json;
 
@@ -70,6 +72,7 @@ bool TileMap::load(SDL_Renderer* renderer, const std::string& mapPath) {
     // --- Layers ---
     m_groundTiles.assign(m_width * m_height, -1);
     m_collisionTiles.assign(m_width * m_height, false);
+    m_sightTiles.assign(m_width * m_height, false);
 
     if (!mapJson.contains("layers")) {
         std::cerr << "TileMap: no layers found in " << mapPath << "\n";
@@ -93,6 +96,11 @@ bool TileMap::load(SDL_Renderer* renderer, const std::string& mapPath) {
                 int gid = data[i].get<int>();
                 m_collisionTiles[i] = (gid != 0); // any tile here = blocked
             }
+        } else if (name == "sight") {
+            // Same idea as collision, but this layer stops projectiles (and later, line of sight).
+            for (size_t i = 0; i < data.size() && i < m_sightTiles.size(); ++i) {
+                m_sightTiles[i] = (data[i].get<int>() != 0);
+            }
         }
     }
 
@@ -102,12 +110,19 @@ bool TileMap::load(SDL_Renderer* renderer, const std::string& mapPath) {
 void TileMap::render(SDL_Renderer* renderer, int cameraX, int cameraY) const {
     if (!m_tilesetTexture) return;
 
-    // Ask the renderer how big the window is so we can skip off-screen tiles.
+    // Ask the renderer how big the window is.
     int screenW = 0, screenH = 0;
     SDL_GetRendererOutputSize(renderer, &screenW, &screenH);
 
-    for (int y = 0; y < m_height; ++y) {
-        for (int x = 0; x < m_width; ++x) {
+    // Work out which tiles can be on screen, and loop over ONLY those
+    // (about 30x20 = 600 tiles instead of all 262,144).
+    const int firstX = std::max(cameraX / TILE_SIZE, 0);
+    const int firstY = std::max(cameraY / TILE_SIZE, 0);
+    const int lastX  = std::min((cameraX + screenW) / TILE_SIZE + 1, m_width  - 1);
+    const int lastY  = std::min((cameraY + screenH) / TILE_SIZE + 1, m_height - 1);
+
+    for (int y = firstY; y <= lastY; ++y) {
+        for (int x = firstX; x <= lastX; ++x) {
             int tileIndex = m_groundTiles[y * m_width + x];
             if (tileIndex < 0) continue; // empty cell
 
@@ -125,10 +140,6 @@ void TileMap::render(SDL_Renderer* renderer, int cameraX, int cameraY) const {
                 TILE_SIZE, TILE_SIZE
             };
 
-            // Skip tiles completely outside the window.
-            if (dstRect.x + TILE_SIZE < 0 || dstRect.x > screenW) continue;
-            if (dstRect.y + TILE_SIZE < 0 || dstRect.y > screenH) continue;
-
             SDL_RenderCopy(renderer, m_tilesetTexture, &srcRect, &dstRect);
         }
     }
@@ -139,4 +150,24 @@ bool TileMap::isWalkable(int tileX, int tileY) const {
         return false; // out of bounds counts as blocked
     }
     return !m_collisionTiles[tileY * m_width + tileX];
+}
+
+bool TileMap::boxBlocksMovement(float cx, float cy, float hw, float hh) const {
+    // Which tile columns/rows does the box touch? Check each one.
+    const int x0 = static_cast<int>(std::floor((cx - hw) / TILE_SIZE));
+    const int x1 = static_cast<int>(std::floor((cx + hw) / TILE_SIZE));
+    const int y0 = static_cast<int>(std::floor((cy - hh) / TILE_SIZE));
+    const int y1 = static_cast<int>(std::floor((cy + hh) / TILE_SIZE));
+
+    for (int y = y0; y <= y1; ++y)
+        for (int x = x0; x <= x1; ++x)
+            if (!isWalkable(x, y)) return true;   // isWalkable already treats out-of-bounds as blocked
+    return false;
+}
+
+bool TileMap::pointBlocksProjectile(float x, float y) const {
+    const int tx = static_cast<int>(std::floor(x / TILE_SIZE));
+    const int ty = static_cast<int>(std::floor(y / TILE_SIZE));
+    if (tx < 0 || ty < 0 || tx >= m_width || ty >= m_height) return true; // map edge stops shots
+    return m_sightTiles[ty * m_width + tx];
 }

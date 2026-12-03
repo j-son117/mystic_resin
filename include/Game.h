@@ -3,10 +3,14 @@
 #include <SDL.h>
 #include <string>
 #include "TileMap.h"
+#include "Player.h"
+#include "Projectile.h"
 
 // Game owns the SDL window/renderer and drives the main loop.
 // Later systems (Map, Player, BattleSystem, EventScheduler, SaveManager)
 // will be added as members here and updated/rendered from this class.
+enum class Direction { Down = 0, Left = 1, Right = 2, Up = 3 };
+
 class Game {
 public:
     Game();
@@ -23,7 +27,7 @@ public:
 
 private:
     void handleEvents();
-    void update(float deltaTime);
+    void updateCamera();
     void render();
 
     TileMap m_tileMap;
@@ -31,20 +35,33 @@ private:
     SDL_Renderer* m_renderer = nullptr;
     bool          m_isRunning = false;
 
-    SDL_Rect m_playerRect { 0, 0, TileMap::TILE_SIZE, TileMap::TILE_SIZE };
+    SDL_Texture* m_playerTexture = nullptr;
 
-    // Logical position, in TILES. Collision uses this.
-    int m_tileX = 1;
-    int m_tileY = 1;
+    // Gameplay objects. Player and ProjectileSystem contain no SDL code at all.
+    Player           m_player;
+    ProjectileSystem m_projectiles;
+    PlayerEvents     m_events;           // what the player did this tick (reused each tick)
+    bool             m_mouseAim = false; // toggled with M
+    bool             m_runTogglePending = false; // set by an event, consumed by the next tick
+    SDL_GameController* m_controller = nullptr;  // first connected gamepad, if any
 
-    // Movement state
-    bool  m_isMoving = false;
-    int   m_targetTileX = 1;
-    int   m_targetTileY = 1;
+    // Debug: remember the last melee swing so we can see it on screen for a moment.
+    float m_meleeFlash = 0.0f;
+    Vec2  m_meleeCenter;
+    float m_meleeRadius = 0.0f;
 
-    // Visual position, in PIXELS. Slides toward the target tile during a step.
-    float m_pixelX = 1.0f * TileMap::TILE_SIZE;
-    float m_pixelY = 1.0f * TileMap::TILE_SIZE;
+    // Fixed-timestep simulation (see run()).
+    static constexpr float kTick = 1.0f / 60.0f;
+    float m_accumulator = 0.0f;
 
-    float m_moveSpeed = 128.0f; // pixels per second (4 tiles/sec at 32px tiles)
+    InputState readInput() const;
+    void tick(float dt);                 // one fixed step of game logic
+
+    // camera stuff
+    int m_windowWidth  = 0;
+    int m_windowHeight = 0;
+    int m_cameraX = 0;
+    int m_cameraY = 0;
+
+
 };
