@@ -9,3 +9,7 @@ cmake_install.cmake
 .DS_Store
 a.out
 run_tests
+.DS_Store
+a.out
+run_tests
+*.tiled-session

@@ -1,1286 +1,1468 @@
 {
  "tile_size": 32,
  "columns": 8,
- "rows": 24,
- "gid_note": "Tiled gid = id + 1",
+ "rows": 27,
+ "gid_note": "Tiled gid = id + 1. Tiles are grouped in row-aligned sections (see each tile's \"group\"); blank cells at row ends are free slots.",
  "tiles": [
   {
    "id": 0,
    "gid": 1,
    "name": "water-still",
    "solid": true,
-   "category": "water"
+   "category": "water",
+   "group": "water"
   },
   {
    "id": 1,
    "gid": 2,
    "name": "water-still-2",
    "solid": true,
-   "category": "water"
+   "category": "water",
+   "group": "water"
   },
   {
    "id": 2,
    "gid": 3,
    "name": "water-river-h",
    "solid": true,
-   "category": "water"
+   "category": "water",
+   "group": "water"
   },
   {
    "id": 3,
    "gid": 4,
    "name": "water-river-v",
    "solid": true,
-   "category": "water"
+   "category": "water",
+   "group": "water"
   },
   {
    "id": 4,
    "gid": 5,
-   "name": "shore-n",
-   "solid": true,
-   "category": "shore"
+   "name": "water-ford",
+   "solid": false,
+   "category": "water",
+   "group": "water"
   },
   {
    "id": 5,
    "gid": 6,
-   "name": "shore-e",
+   "name": "lily-pad",
    "solid": true,
-   "category": "shore"
+   "category": "water",
+   "group": "water"
   },
   {
    "id": 6,
    "gid": 7,
-   "name": "shore-s",
+   "name": "reeds",
    "solid": true,
-   "category": "shore"
-  },
-  {
-   "id": 7,
-   "gid": 8,
-   "name": "shore-w",
-   "solid": true,
-   "category": "shore"
+   "category": "water",
+   "group": "water"
   },
   {
    "id": 8,
    "gid": 9,
-   "name": "shore-cape-ne",
+   "name": "shore-n",
    "solid": true,
-   "category": "shore"
+   "category": "shore",
+   "group": "water"
   },
   {
    "id": 9,
    "gid": 10,
-   "name": "shore-cape-se",
+   "name": "shore-e",
    "solid": true,
-   "category": "shore"
+   "category": "shore",
+   "group": "water"
   },
   {
    "id": 10,
    "gid": 11,
-   "name": "shore-cape-sw",
+   "name": "shore-s",
    "solid": true,
-   "category": "shore"
+   "category": "shore",
+   "group": "water"
   },
   {
    "id": 11,
    "gid": 12,
-   "name": "shore-cape-nw",
+   "name": "shore-w",
    "solid": true,
-   "category": "shore"
+   "category": "shore",
+   "group": "water"
   },
   {
    "id": 12,
    "gid": 13,
-   "name": "shore-bay-ne",
+   "name": "shore-cape-ne",
    "solid": true,
-   "category": "shore"
+   "category": "shore",
+   "group": "water"
   },
   {
    "id": 13,
    "gid": 14,
-   "name": "shore-bay-se",
+   "name": "shore-cape-se",
    "solid": true,
-   "category": "shore"
+   "category": "shore",
+   "group": "water"
   },
   {
    "id": 14,
    "gid": 15,
-   "name": "shore-bay-sw",
+   "name": "shore-cape-sw",
    "solid": true,
-   "category": "shore"
+   "category": "shore",
+   "group": "water"
   },
   {
    "id": 15,
    "gid": 16,
-   "name": "shore-bay-nw",
+   "name": "shore-cape-nw",
    "solid": true,
-   "category": "shore"
+   "category": "shore",
+   "group": "water"
   },
   {
    "id": 16,
    "gid": 17,
-   "name": "sand",
-   "solid": false,
-   "category": "ground"
+   "name": "shore-bay-ne",
+   "solid": true,
+   "category": "shore",
+   "group": "water"
   },
   {
    "id": 17,
    "gid": 18,
-   "name": "sand-2",
-   "solid": false,
-   "category": "ground"
+   "name": "shore-bay-se",
+   "solid": true,
+   "category": "shore",
+   "group": "water"
   },
   {
    "id": 18,
    "gid": 19,
-   "name": "dirt",
-   "solid": false,
-   "category": "ground"
+   "name": "shore-bay-sw",
+   "solid": true,
+   "category": "shore",
+   "group": "water"
   },
   {
    "id": 19,
    "gid": 20,
-   "name": "dirt-2",
-   "solid": false,
-   "category": "ground"
+   "name": "shore-bay-nw",
+   "solid": true,
+   "category": "shore",
+   "group": "water"
   },
   {
    "id": 20,
    "gid": 21,
-   "name": "grass-plain",
-   "solid": false,
-   "category": "ground"
+   "name": "shore-ell-ne",
+   "solid": true,
+   "category": "shore",
+   "group": "water"
   },
   {
    "id": 21,
    "gid": 22,
-   "name": "grass-plain-2",
-   "solid": false,
-   "category": "ground"
+   "name": "shore-ell-se",
+   "solid": true,
+   "category": "shore",
+   "group": "water"
   },
   {
    "id": 22,
    "gid": 23,
-   "name": "grass-flowered",
-   "solid": false,
-   "category": "ground"
+   "name": "shore-ell-sw",
+   "solid": true,
+   "category": "shore",
+   "group": "water"
   },
   {
    "id": 23,
    "gid": 24,
-   "name": "grass-tall",
-   "solid": false,
-   "category": "encounter"
+   "name": "shore-ell-nw",
+   "solid": true,
+   "category": "shore",
+   "group": "water"
   },
   {
    "id": 24,
    "gid": 25,
-   "name": "edge-grass-sand-n",
+   "name": "sand",
    "solid": false,
-   "category": "edge"
+   "category": "ground",
+   "group": "ground"
   },
   {
    "id": 25,
    "gid": 26,
-   "name": "edge-grass-sand-e",
+   "name": "sand-2",
    "solid": false,
-   "category": "edge"
+   "category": "ground",
+   "group": "ground"
   },
   {
    "id": 26,
    "gid": 27,
-   "name": "edge-grass-sand-s",
+   "name": "dirt",
    "solid": false,
-   "category": "edge"
+   "category": "ground",
+   "group": "ground"
   },
   {
    "id": 27,
    "gid": 28,
-   "name": "edge-grass-sand-w",
+   "name": "dirt-2",
    "solid": false,
-   "category": "edge"
+   "category": "ground",
+   "group": "ground"
   },
   {
    "id": 28,
    "gid": 29,
-   "name": "edge-grass-dirt-n",
+   "name": "grass-plain",
    "solid": false,
-   "category": "edge"
+   "category": "ground",
+   "group": "ground"
   },
   {
    "id": 29,
    "gid": 30,
-   "name": "edge-grass-dirt-e",
+   "name": "grass-plain-2",
    "solid": false,
-   "category": "edge"
+   "category": "ground",
+   "group": "ground"
   },
   {
    "id": 30,
    "gid": 31,
-   "name": "edge-grass-dirt-s",
+   "name": "grass-flowered",
    "solid": false,
-   "category": "edge"
+   "category": "ground",
+   "group": "ground"
   },
   {
    "id": 31,
    "gid": 32,
-   "name": "edge-grass-dirt-w",
+   "name": "grass-tall",
    "solid": false,
-   "category": "edge"
+   "category": "encounter",
+   "group": "ground"
   },
   {
    "id": 32,
    "gid": 33,
-   "name": "path-gravel",
+   "name": "edge-grass-sand-n",
    "solid": false,
-   "category": "path"
+   "category": "edge",
+   "group": "ground"
   },
   {
    "id": 33,
    "gid": 34,
-   "name": "path-dirt",
+   "name": "edge-grass-sand-e",
    "solid": false,
-   "category": "path"
+   "category": "edge",
+   "group": "ground"
   },
   {
    "id": 34,
    "gid": 35,
-   "name": "path-grass",
+   "name": "edge-grass-sand-s",
    "solid": false,
-   "category": "path"
+   "category": "edge",
+   "group": "ground"
   },
   {
    "id": 35,
    "gid": 36,
-   "name": "path-tile",
+   "name": "edge-grass-sand-w",
    "solid": false,
-   "category": "path"
+   "category": "edge",
+   "group": "ground"
   },
   {
    "id": 36,
    "gid": 37,
-   "name": "path-tile-dark",
+   "name": "edge-grass-sand-cape-ne",
    "solid": false,
-   "category": "path"
+   "category": "edge",
+   "group": "ground"
   },
   {
    "id": 37,
    "gid": 38,
-   "name": "stepping-stones",
+   "name": "edge-grass-sand-cape-se",
    "solid": false,
-   "category": "path"
+   "category": "edge",
+   "group": "ground"
   },
   {
    "id": 38,
    "gid": 39,
-   "name": "bridge-wood-h",
+   "name": "edge-grass-sand-cape-sw",
    "solid": false,
-   "category": "bridge"
+   "category": "edge",
+   "group": "ground"
   },
   {
    "id": 39,
    "gid": 40,
-   "name": "bridge-wood-v",
+   "name": "edge-grass-sand-cape-nw",
    "solid": false,
-   "category": "bridge"
+   "category": "edge",
+   "group": "ground"
   },
   {
    "id": 40,
    "gid": 41,
-   "name": "tree-short",
-   "solid": true,
-   "category": "tree"
+   "name": "edge-grass-sand-ell-ne",
+   "solid": false,
+   "category": "edge",
+   "group": "ground"
   },
   {
    "id": 41,
    "gid": 42,
-   "name": "tree-tall-top",
-   "solid": true,
-   "category": "tree"
+   "name": "edge-grass-sand-ell-se",
+   "solid": false,
+   "category": "edge",
+   "group": "ground"
   },
   {
    "id": 42,
    "gid": 43,
-   "name": "tree-tall-trunk",
-   "solid": true,
-   "category": "tree"
+   "name": "edge-grass-sand-ell-sw",
+   "solid": false,
+   "category": "edge",
+   "group": "ground"
   },
   {
    "id": 43,
    "gid": 44,
-   "name": "tree-bush",
-   "solid": true,
-   "category": "tree"
+   "name": "edge-grass-sand-ell-nw",
+   "solid": false,
+   "category": "edge",
+   "group": "ground"
   },
   {
    "id": 44,
    "gid": 45,
-   "name": "tree-bush-berries",
-   "solid": true,
-   "category": "tree"
+   "name": "edge-grass-dirt-n",
+   "solid": false,
+   "category": "edge",
+   "group": "ground"
   },
   {
    "id": 45,
    "gid": 46,
-   "name": "tree-pine-top",
-   "solid": true,
-   "category": "tree"
+   "name": "edge-grass-dirt-e",
+   "solid": false,
+   "category": "edge",
+   "group": "ground"
   },
   {
    "id": 46,
    "gid": 47,
-   "name": "tree-pine-trunk",
-   "solid": true,
-   "category": "tree"
+   "name": "edge-grass-dirt-s",
+   "solid": false,
+   "category": "edge",
+   "group": "ground"
   },
   {
    "id": 47,
    "gid": 48,
-   "name": "tree-stump",
-   "solid": true,
-   "category": "tree"
+   "name": "edge-grass-dirt-w",
+   "solid": false,
+   "category": "edge",
+   "group": "ground"
   },
   {
    "id": 48,
    "gid": 49,
-   "name": "fence-wood-low-h",
-   "solid": true,
-   "category": "fence"
+   "name": "path-gravel",
+   "solid": false,
+   "category": "path",
+   "group": "paths"
   },
   {
    "id": 49,
    "gid": 50,
-   "name": "fence-wood-low-v",
-   "solid": true,
-   "category": "fence"
+   "name": "path-dirt",
+   "solid": false,
+   "category": "path",
+   "group": "paths"
   },
   {
    "id": 50,
    "gid": 51,
-   "name": "fence-wood-high-h",
-   "solid": true,
-   "category": "fence"
+   "name": "path-grass",
+   "solid": false,
+   "category": "path",
+   "group": "paths"
   },
   {
    "id": 51,
    "gid": 52,
-   "name": "fence-wood-high-v",
-   "solid": true,
-   "category": "fence"
+   "name": "path-tile",
+   "solid": false,
+   "category": "path",
+   "group": "paths"
   },
   {
    "id": 52,
    "gid": 53,
-   "name": "fence-stone-low-h",
-   "solid": true,
-   "category": "fence"
+   "name": "path-tile-dark",
+   "solid": false,
+   "category": "path",
+   "group": "paths"
   },
   {
    "id": 53,
    "gid": 54,
-   "name": "fence-stone-low-v",
-   "solid": true,
-   "category": "fence"
+   "name": "stepping-stones",
+   "solid": false,
+   "category": "path",
+   "group": "paths"
   },
   {
    "id": 54,
    "gid": 55,
-   "name": "fence-stone-high-h",
-   "solid": true,
-   "category": "fence"
-  },
-  {
-   "id": 55,
-   "gid": 56,
-   "name": "fence-stone-high-v",
-   "solid": true,
-   "category": "fence"
+   "name": "stairs",
+   "solid": false,
+   "category": "ground",
+   "group": "paths"
   },
   {
    "id": 56,
    "gid": 57,
-   "name": "building-wall",
-   "solid": true,
-   "category": "building"
+   "name": "bridge-wood-h",
+   "solid": false,
+   "category": "bridge",
+   "group": "paths"
   },
   {
    "id": 57,
    "gid": 58,
-   "name": "building-window",
-   "solid": true,
-   "category": "building"
+   "name": "bridge-wood-v",
+   "solid": false,
+   "category": "bridge",
+   "group": "paths"
   },
   {
    "id": 58,
    "gid": 59,
-   "name": "building-door",
+   "name": "bridge-wood-h-n",
    "solid": false,
-   "category": "door"
+   "category": "bridge",
+   "group": "paths"
   },
   {
    "id": 59,
    "gid": 60,
-   "name": "building-roof",
-   "solid": true,
-   "category": "building"
+   "name": "bridge-wood-h-mid",
+   "solid": false,
+   "category": "bridge",
+   "group": "paths"
   },
   {
    "id": 60,
    "gid": 61,
-   "name": "building-roof-left",
-   "solid": true,
-   "category": "building"
+   "name": "bridge-wood-h-s",
+   "solid": false,
+   "category": "bridge",
+   "group": "paths"
   },
   {
    "id": 61,
    "gid": 62,
-   "name": "building-roof-right",
-   "solid": true,
-   "category": "building"
+   "name": "bridge-wood-v-w",
+   "solid": false,
+   "category": "bridge",
+   "group": "paths"
   },
   {
    "id": 62,
    "gid": 63,
-   "name": "building-roof-ridge",
-   "solid": true,
-   "category": "building"
+   "name": "bridge-wood-v-mid",
+   "solid": false,
+   "category": "bridge",
+   "group": "paths"
   },
   {
    "id": 63,
    "gid": 64,
-   "name": "building-wall-stone",
-   "solid": true,
-   "category": "building"
+   "name": "bridge-wood-v-e",
+   "solid": false,
+   "category": "bridge",
+   "group": "paths"
   },
   {
    "id": 64,
    "gid": 65,
-   "name": "lily-pad",
+   "name": "mountain-rock",
    "solid": true,
-   "category": "water"
+   "category": "mountain",
+   "group": "cliffs"
   },
   {
    "id": 65,
    "gid": 66,
-   "name": "reeds",
+   "name": "mountain-rock-2",
    "solid": true,
-   "category": "water"
+   "category": "mountain",
+   "group": "cliffs"
   },
   {
    "id": 66,
    "gid": 67,
-   "name": "ledge",
-   "solid": false,
-   "category": "ledge"
+   "name": "mountain-rock-dark",
+   "solid": true,
+   "category": "mountain",
+   "group": "cliffs"
   },
   {
    "id": 67,
    "gid": 68,
-   "name": "stairs",
-   "solid": false,
-   "category": "ground"
+   "name": "mountain-snow",
+   "solid": true,
+   "category": "mountain",
+   "group": "cliffs"
   },
   {
    "id": 68,
    "gid": 69,
-   "name": "sign",
+   "name": "mountain-peak",
    "solid": true,
-   "category": "prop"
+   "category": "mountain",
+   "group": "cliffs"
   },
   {
    "id": 69,
    "gid": 70,
-   "name": "well",
+   "name": "mountain-peak-snow",
    "solid": true,
-   "category": "prop"
-  },
-  {
-   "id": 70,
-   "gid": 71,
-   "name": "boulder",
-   "solid": true,
-   "category": "prop"
-  },
-  {
-   "id": 71,
-   "gid": 72,
-   "name": "rocks-small",
-   "solid": true,
-   "category": "prop"
+   "category": "mountain",
+   "group": "cliffs"
   },
   {
    "id": 72,
    "gid": 73,
-   "name": "building-roof-eave",
+   "name": "edge-grass-rock-n",
    "solid": true,
-   "category": "building"
+   "category": "edge",
+   "group": "cliffs"
   },
   {
    "id": 73,
    "gid": 74,
-   "name": "building-roof-eave-left",
+   "name": "edge-grass-rock-e",
    "solid": true,
-   "category": "building"
+   "category": "edge",
+   "group": "cliffs"
   },
   {
    "id": 74,
    "gid": 75,
-   "name": "building-roof-eave-right",
+   "name": "edge-grass-rock-s",
    "solid": true,
-   "category": "building"
+   "category": "edge",
+   "group": "cliffs"
   },
   {
    "id": 75,
    "gid": 76,
-   "name": "building-chimney",
+   "name": "edge-grass-rock-w",
    "solid": true,
-   "category": "building"
+   "category": "edge",
+   "group": "cliffs"
   },
   {
    "id": 76,
    "gid": 77,
-   "name": "lamp-post",
+   "name": "edge-grass-rock-cape-ne",
    "solid": true,
-   "category": "prop"
+   "category": "edge",
+   "group": "cliffs"
   },
   {
    "id": 77,
    "gid": 78,
-   "name": "barrel",
+   "name": "edge-grass-rock-cape-se",
    "solid": true,
-   "category": "prop"
+   "category": "edge",
+   "group": "cliffs"
   },
   {
    "id": 78,
    "gid": 79,
-   "name": "crate",
+   "name": "edge-grass-rock-cape-sw",
    "solid": true,
-   "category": "prop"
+   "category": "edge",
+   "group": "cliffs"
   },
   {
    "id": 79,
    "gid": 80,
-   "name": "flower-bed",
+   "name": "edge-grass-rock-cape-nw",
    "solid": true,
-   "category": "prop"
+   "category": "edge",
+   "group": "cliffs"
   },
   {
    "id": 80,
    "gid": 81,
-   "name": "marker-collision-red",
+   "name": "edge-grass-rock-ell-ne",
    "solid": true,
-   "category": "marker"
+   "category": "edge",
+   "group": "cliffs"
   },
   {
    "id": 81,
    "gid": 82,
-   "name": "marker-above-yellow",
-   "solid": false,
-   "category": "marker"
+   "name": "edge-grass-rock-ell-se",
+   "solid": true,
+   "category": "edge",
+   "group": "cliffs"
   },
   {
    "id": 82,
    "gid": 83,
-   "name": "marker-sight-orange",
-   "solid": false,
-   "category": "marker"
+   "name": "edge-grass-rock-ell-sw",
+   "solid": true,
+   "category": "edge",
+   "group": "cliffs"
   },
   {
    "id": 83,
    "gid": 84,
-   "name": "obj-tower",
-   "solid": false,
-   "category": "object-marker"
-  },
-  {
-   "id": 84,
-   "gid": 85,
-   "name": "obj-zone-boss-entrance",
-   "solid": false,
-   "category": "object-marker"
-  },
-  {
-   "id": 85,
-   "gid": 86,
-   "name": "obj-final-boss-gate",
-   "solid": false,
-   "category": "object-marker"
-  },
-  {
-   "id": 86,
-   "gid": 87,
-   "name": "obj-camp-f1",
-   "solid": false,
-   "category": "object-marker"
-  },
-  {
-   "id": 87,
-   "gid": 88,
-   "name": "obj-camp-f2",
-   "solid": false,
-   "category": "object-marker"
+   "name": "edge-grass-rock-ell-nw",
+   "solid": true,
+   "category": "edge",
+   "group": "cliffs"
   },
   {
    "id": 88,
    "gid": 89,
-   "name": "obj-safe-house",
+   "name": "ledge",
    "solid": false,
-   "category": "object-marker"
+   "category": "ledge",
+   "group": "cliffs"
   },
   {
    "id": 89,
    "gid": 90,
-   "name": "obj-mob-spawn",
+   "name": "ledge-n",
    "solid": false,
-   "category": "object-marker"
+   "category": "ledge",
+   "hop_dir": "n",
+   "group": "cliffs"
   },
   {
    "id": 90,
    "gid": 91,
-   "name": "obj-roaming-miniboss",
+   "name": "ledge-e",
    "solid": false,
-   "category": "object-marker"
+   "category": "ledge",
+   "hop_dir": "e",
+   "group": "cliffs"
   },
   {
    "id": 91,
    "gid": 92,
-   "name": "shore-ell-ne",
-   "solid": true,
-   "category": "shore"
+   "name": "ledge-s",
+   "solid": false,
+   "category": "ledge",
+   "hop_dir": "s",
+   "group": "cliffs"
   },
   {
    "id": 92,
    "gid": 93,
-   "name": "shore-ell-se",
-   "solid": true,
-   "category": "shore"
-  },
-  {
-   "id": 93,
-   "gid": 94,
-   "name": "shore-ell-sw",
-   "solid": true,
-   "category": "shore"
-  },
-  {
-   "id": 94,
-   "gid": 95,
-   "name": "shore-ell-nw",
-   "solid": true,
-   "category": "shore"
-  },
-  {
-   "id": 95,
-   "gid": 96,
-   "name": "edge-grass-sand-cape-ne",
+   "name": "ledge-w",
    "solid": false,
-   "category": "edge"
+   "category": "ledge",
+   "hop_dir": "w",
+   "group": "cliffs"
   },
   {
    "id": 96,
    "gid": 97,
-   "name": "edge-grass-sand-cape-se",
-   "solid": false,
-   "category": "edge"
+   "name": "tree-short",
+   "solid": true,
+   "category": "tree",
+   "group": "nature"
   },
   {
    "id": 97,
    "gid": 98,
-   "name": "edge-grass-sand-cape-sw",
-   "solid": false,
-   "category": "edge"
+   "name": "tree-tall-top",
+   "solid": true,
+   "category": "tree",
+   "group": "nature"
   },
   {
    "id": 98,
    "gid": 99,
-   "name": "edge-grass-sand-cape-nw",
-   "solid": false,
-   "category": "edge"
+   "name": "tree-tall-trunk",
+   "solid": true,
+   "category": "tree",
+   "group": "nature"
   },
   {
    "id": 99,
    "gid": 100,
-   "name": "edge-grass-sand-ell-ne",
-   "solid": false,
-   "category": "edge"
+   "name": "tree-bush",
+   "solid": true,
+   "category": "tree",
+   "group": "nature"
   },
   {
    "id": 100,
    "gid": 101,
-   "name": "edge-grass-sand-ell-se",
-   "solid": false,
-   "category": "edge"
+   "name": "tree-bush-berries",
+   "solid": true,
+   "category": "tree",
+   "group": "nature"
   },
   {
    "id": 101,
    "gid": 102,
-   "name": "edge-grass-sand-ell-sw",
-   "solid": false,
-   "category": "edge"
+   "name": "tree-pine-top",
+   "solid": true,
+   "category": "tree",
+   "group": "nature"
   },
   {
    "id": 102,
    "gid": 103,
-   "name": "edge-grass-sand-ell-nw",
-   "solid": false,
-   "category": "edge"
+   "name": "tree-pine-trunk",
+   "solid": true,
+   "category": "tree",
+   "group": "nature"
   },
   {
    "id": 103,
    "gid": 104,
-   "name": "bridge-wood-h-n",
-   "solid": false,
-   "category": "bridge"
+   "name": "tree-stump",
+   "solid": true,
+   "category": "tree",
+   "group": "nature"
   },
   {
    "id": 104,
    "gid": 105,
-   "name": "bridge-wood-h-mid",
-   "solid": false,
-   "category": "bridge"
+   "name": "fence-wood-low-h",
+   "solid": true,
+   "category": "fence",
+   "group": "fences"
   },
   {
    "id": 105,
    "gid": 106,
-   "name": "bridge-wood-h-s",
-   "solid": false,
-   "category": "bridge"
+   "name": "fence-wood-low-v",
+   "solid": true,
+   "category": "fence",
+   "group": "fences"
   },
   {
    "id": 106,
    "gid": 107,
-   "name": "bridge-wood-v-w",
-   "solid": false,
-   "category": "bridge"
+   "name": "fence-wood-high-h",
+   "solid": true,
+   "category": "fence",
+   "group": "fences"
   },
   {
    "id": 107,
    "gid": 108,
-   "name": "bridge-wood-v-mid",
-   "solid": false,
-   "category": "bridge"
+   "name": "fence-wood-high-v",
+   "solid": true,
+   "category": "fence",
+   "group": "fences"
   },
   {
    "id": 108,
    "gid": 109,
-   "name": "bridge-wood-v-e",
-   "solid": false,
-   "category": "bridge"
+   "name": "fence-stone-low-h",
+   "solid": true,
+   "category": "fence",
+   "group": "fences"
   },
   {
    "id": 109,
    "gid": 110,
-   "name": "mountain-rock",
+   "name": "fence-stone-low-v",
    "solid": true,
-   "category": "mountain"
+   "category": "fence",
+   "group": "fences"
   },
   {
    "id": 110,
    "gid": 111,
-   "name": "mountain-rock-2",
+   "name": "fence-stone-high-h",
    "solid": true,
-   "category": "mountain"
+   "category": "fence",
+   "group": "fences"
   },
   {
    "id": 111,
    "gid": 112,
-   "name": "mountain-rock-dark",
+   "name": "fence-stone-high-v",
    "solid": true,
-   "category": "mountain"
+   "category": "fence",
+   "group": "fences"
   },
   {
    "id": 112,
    "gid": 113,
-   "name": "mountain-snow",
+   "name": "wall-pillar",
    "solid": true,
-   "category": "mountain"
-  },
-  {
-   "id": 113,
-   "gid": 114,
-   "name": "mountain-peak",
-   "solid": true,
-   "category": "mountain"
-  },
-  {
-   "id": 114,
-   "gid": 115,
-   "name": "mountain-peak-snow",
-   "solid": true,
-   "category": "mountain"
-  },
-  {
-   "id": 115,
-   "gid": 116,
-   "name": "edge-grass-rock-n",
-   "solid": true,
-   "category": "edge"
-  },
-  {
-   "id": 116,
-   "gid": 117,
-   "name": "edge-grass-rock-e",
-   "solid": true,
-   "category": "edge"
-  },
-  {
-   "id": 117,
-   "gid": 118,
-   "name": "edge-grass-rock-s",
-   "solid": true,
-   "category": "edge"
-  },
-  {
-   "id": 118,
-   "gid": 119,
-   "name": "edge-grass-rock-w",
-   "solid": true,
-   "category": "edge"
-  },
-  {
-   "id": 119,
-   "gid": 120,
-   "name": "edge-grass-rock-cape-ne",
-   "solid": true,
-   "category": "edge"
+   "category": "fence",
+   "group": "fences"
   },
   {
    "id": 120,
    "gid": 121,
-   "name": "edge-grass-rock-cape-se",
+   "name": "building-wall",
    "solid": true,
-   "category": "edge"
+   "category": "building",
+   "group": "buildings"
   },
   {
    "id": 121,
    "gid": 122,
-   "name": "edge-grass-rock-cape-sw",
+   "name": "building-wall-stone",
    "solid": true,
-   "category": "edge"
+   "category": "building",
+   "group": "buildings"
   },
   {
    "id": 122,
    "gid": 123,
-   "name": "edge-grass-rock-cape-nw",
+   "name": "building-window",
    "solid": true,
-   "category": "edge"
+   "category": "building",
+   "group": "buildings"
   },
   {
    "id": 123,
    "gid": 124,
-   "name": "edge-grass-rock-ell-ne",
-   "solid": true,
-   "category": "edge"
+   "name": "building-door",
+   "solid": false,
+   "category": "door",
+   "group": "buildings"
   },
   {
    "id": 124,
    "gid": 125,
-   "name": "edge-grass-rock-ell-se",
+   "name": "building-chimney",
    "solid": true,
-   "category": "edge"
-  },
-  {
-   "id": 125,
-   "gid": 126,
-   "name": "edge-grass-rock-ell-sw",
-   "solid": true,
-   "category": "edge"
-  },
-  {
-   "id": 126,
-   "gid": 127,
-   "name": "edge-grass-rock-ell-nw",
-   "solid": true,
-   "category": "edge"
-  },
-  {
-   "id": 127,
-   "gid": 128,
-   "name": "roof-mage",
-   "solid": true,
-   "category": "building"
+   "category": "building",
+   "group": "buildings"
   },
   {
    "id": 128,
    "gid": 129,
-   "name": "roof-left-mage",
+   "name": "building-roof-ridge",
    "solid": true,
-   "category": "building"
+   "category": "building",
+   "group": "buildings"
   },
   {
    "id": 129,
    "gid": 130,
-   "name": "roof-right-mage",
+   "name": "building-roof",
    "solid": true,
-   "category": "building"
+   "category": "building",
+   "group": "buildings"
   },
   {
    "id": 130,
    "gid": 131,
-   "name": "roof-ridge-mage",
+   "name": "building-roof-left",
    "solid": true,
-   "category": "building"
+   "category": "building",
+   "group": "buildings"
   },
   {
    "id": 131,
    "gid": 132,
-   "name": "roof-eave-mage",
+   "name": "building-roof-right",
    "solid": true,
-   "category": "building"
+   "category": "building",
+   "group": "buildings"
   },
   {
    "id": 132,
    "gid": 133,
-   "name": "roof-eave-left-mage",
+   "name": "building-roof-eave",
    "solid": true,
-   "category": "building"
+   "category": "building",
+   "group": "buildings"
   },
   {
    "id": 133,
    "gid": 134,
-   "name": "roof-eave-right-mage",
+   "name": "building-roof-eave-left",
    "solid": true,
-   "category": "building"
+   "category": "building",
+   "group": "buildings"
   },
   {
    "id": 134,
    "gid": 135,
-   "name": "roof-knight",
+   "name": "building-roof-eave-right",
    "solid": true,
-   "category": "building"
-  },
-  {
-   "id": 135,
-   "gid": 136,
-   "name": "roof-left-knight",
-   "solid": true,
-   "category": "building"
+   "category": "building",
+   "group": "buildings"
   },
   {
    "id": 136,
    "gid": 137,
-   "name": "roof-right-knight",
+   "name": "roof-mage",
    "solid": true,
-   "category": "building"
+   "category": "building",
+   "group": "buildings"
   },
   {
    "id": 137,
    "gid": 138,
-   "name": "roof-ridge-knight",
+   "name": "roof-left-mage",
    "solid": true,
-   "category": "building"
+   "category": "building",
+   "group": "buildings"
   },
   {
    "id": 138,
    "gid": 139,
-   "name": "roof-eave-knight",
+   "name": "roof-right-mage",
    "solid": true,
-   "category": "building"
+   "category": "building",
+   "group": "buildings"
   },
   {
    "id": 139,
    "gid": 140,
-   "name": "roof-eave-left-knight",
+   "name": "roof-ridge-mage",
    "solid": true,
-   "category": "building"
+   "category": "building",
+   "group": "buildings"
   },
   {
    "id": 140,
    "gid": 141,
-   "name": "roof-eave-right-knight",
+   "name": "roof-eave-mage",
    "solid": true,
-   "category": "building"
+   "category": "building",
+   "group": "buildings"
   },
   {
    "id": 141,
    "gid": 142,
-   "name": "roof-rogue",
+   "name": "roof-eave-left-mage",
    "solid": true,
-   "category": "building"
+   "category": "building",
+   "group": "buildings"
   },
   {
    "id": 142,
    "gid": 143,
-   "name": "roof-left-rogue",
+   "name": "roof-eave-right-mage",
    "solid": true,
-   "category": "building"
+   "category": "building",
+   "group": "buildings"
   },
   {
    "id": 143,
    "gid": 144,
-   "name": "roof-right-rogue",
+   "name": "banner-mage",
    "solid": true,
-   "category": "building"
+   "category": "building",
+   "group": "buildings"
   },
   {
    "id": 144,
    "gid": 145,
-   "name": "roof-ridge-rogue",
+   "name": "roof-knight",
    "solid": true,
-   "category": "building"
+   "category": "building",
+   "group": "buildings"
   },
   {
    "id": 145,
    "gid": 146,
-   "name": "roof-eave-rogue",
+   "name": "roof-left-knight",
    "solid": true,
-   "category": "building"
+   "category": "building",
+   "group": "buildings"
   },
   {
    "id": 146,
    "gid": 147,
-   "name": "roof-eave-left-rogue",
+   "name": "roof-right-knight",
    "solid": true,
-   "category": "building"
+   "category": "building",
+   "group": "buildings"
   },
   {
    "id": 147,
    "gid": 148,
-   "name": "roof-eave-right-rogue",
+   "name": "roof-ridge-knight",
    "solid": true,
-   "category": "building"
+   "category": "building",
+   "group": "buildings"
   },
   {
    "id": 148,
    "gid": 149,
-   "name": "roof-meeting",
+   "name": "roof-eave-knight",
    "solid": true,
-   "category": "building"
+   "category": "building",
+   "group": "buildings"
   },
   {
    "id": 149,
    "gid": 150,
-   "name": "roof-left-meeting",
+   "name": "roof-eave-left-knight",
    "solid": true,
-   "category": "building"
+   "category": "building",
+   "group": "buildings"
   },
   {
    "id": 150,
    "gid": 151,
-   "name": "roof-right-meeting",
+   "name": "roof-eave-right-knight",
    "solid": true,
-   "category": "building"
+   "category": "building",
+   "group": "buildings"
   },
   {
    "id": 151,
    "gid": 152,
-   "name": "roof-ridge-meeting",
+   "name": "banner-knight",
    "solid": true,
-   "category": "building"
+   "category": "building",
+   "group": "buildings"
   },
   {
    "id": 152,
    "gid": 153,
-   "name": "roof-eave-meeting",
+   "name": "roof-rogue",
    "solid": true,
-   "category": "building"
+   "category": "building",
+   "group": "buildings"
   },
   {
    "id": 153,
    "gid": 154,
-   "name": "roof-eave-left-meeting",
+   "name": "roof-left-rogue",
    "solid": true,
-   "category": "building"
+   "category": "building",
+   "group": "buildings"
   },
   {
    "id": 154,
    "gid": 155,
-   "name": "roof-eave-right-meeting",
+   "name": "roof-right-rogue",
    "solid": true,
-   "category": "building"
+   "category": "building",
+   "group": "buildings"
   },
   {
    "id": 155,
    "gid": 156,
-   "name": "banner-mage",
+   "name": "roof-ridge-rogue",
    "solid": true,
-   "category": "building"
+   "category": "building",
+   "group": "buildings"
   },
   {
    "id": 156,
    "gid": 157,
-   "name": "banner-knight",
+   "name": "roof-eave-rogue",
    "solid": true,
-   "category": "building"
+   "category": "building",
+   "group": "buildings"
   },
   {
    "id": 157,
    "gid": 158,
-   "name": "banner-rogue",
+   "name": "roof-eave-left-rogue",
    "solid": true,
-   "category": "building"
+   "category": "building",
+   "group": "buildings"
   },
   {
    "id": 158,
    "gid": 159,
-   "name": "banner-meeting",
+   "name": "roof-eave-right-rogue",
    "solid": true,
-   "category": "building"
+   "category": "building",
+   "group": "buildings"
   },
   {
    "id": 159,
    "gid": 160,
-   "name": "campfire",
+   "name": "banner-rogue",
    "solid": true,
-   "category": "prop"
+   "category": "building",
+   "group": "buildings"
   },
   {
    "id": 160,
    "gid": 161,
-   "name": "tent-f1",
+   "name": "roof-meeting",
    "solid": true,
-   "category": "prop"
+   "category": "building",
+   "group": "buildings"
   },
   {
    "id": 161,
    "gid": 162,
-   "name": "tent-f2",
+   "name": "roof-left-meeting",
    "solid": true,
-   "category": "prop"
+   "category": "building",
+   "group": "buildings"
   },
   {
    "id": 162,
    "gid": 163,
-   "name": "flag-f1",
+   "name": "roof-right-meeting",
    "solid": true,
-   "category": "prop"
+   "category": "building",
+   "group": "buildings"
   },
   {
    "id": 163,
    "gid": 164,
-   "name": "flag-f2",
+   "name": "roof-ridge-meeting",
    "solid": true,
-   "category": "prop"
+   "category": "building",
+   "group": "buildings"
   },
   {
    "id": 164,
    "gid": 165,
-   "name": "wall-pillar",
+   "name": "roof-eave-meeting",
    "solid": true,
-   "category": "fence"
+   "category": "building",
+   "group": "buildings"
   },
   {
    "id": 165,
    "gid": 166,
-   "name": "ruin-wall-h",
+   "name": "roof-eave-left-meeting",
    "solid": true,
-   "category": "ruin"
+   "category": "building",
+   "group": "buildings"
   },
   {
    "id": 166,
    "gid": 167,
-   "name": "ruin-wall-v",
+   "name": "roof-eave-right-meeting",
    "solid": true,
-   "category": "ruin"
+   "category": "building",
+   "group": "buildings"
   },
   {
    "id": 167,
    "gid": 168,
-   "name": "ruin-wall-h-broken",
+   "name": "banner-meeting",
    "solid": true,
-   "category": "ruin"
+   "category": "building",
+   "group": "buildings"
   },
   {
    "id": 168,
    "gid": 169,
-   "name": "ruin-wall-v-broken",
+   "name": "ruin-wall-h",
    "solid": true,
-   "category": "ruin"
+   "category": "ruin",
+   "group": "ruins"
   },
   {
    "id": 169,
    "gid": 170,
-   "name": "ruin-pillar",
+   "name": "ruin-wall-v",
    "solid": true,
-   "category": "ruin"
+   "category": "ruin",
+   "group": "ruins"
   },
   {
    "id": 170,
    "gid": 171,
-   "name": "ruin-pillar-broken",
+   "name": "ruin-wall-h-broken",
    "solid": true,
-   "category": "ruin"
+   "category": "ruin",
+   "group": "ruins"
   },
   {
    "id": 171,
    "gid": 172,
-   "name": "ruin-rubble",
+   "name": "ruin-wall-v-broken",
    "solid": true,
-   "category": "ruin"
+   "category": "ruin",
+   "group": "ruins"
   },
   {
    "id": 172,
    "gid": 173,
-   "name": "ruin-floor",
-   "solid": false,
-   "category": "ruin"
+   "name": "ruin-pillar",
+   "solid": true,
+   "category": "ruin",
+   "group": "ruins"
   },
   {
    "id": 173,
    "gid": 174,
-   "name": "ruin-floor-mossy",
-   "solid": false,
-   "category": "ruin"
+   "name": "ruin-pillar-broken",
+   "solid": true,
+   "category": "ruin",
+   "group": "ruins"
   },
   {
    "id": 174,
    "gid": 175,
-   "name": "ledge-n",
-   "solid": false,
-   "category": "ledge",
-   "hop_dir": "n"
-  },
-  {
-   "id": 175,
-   "gid": 176,
-   "name": "ledge-e",
-   "solid": false,
-   "category": "ledge",
-   "hop_dir": "e"
+   "name": "ruin-rubble",
+   "solid": true,
+   "category": "ruin",
+   "group": "ruins"
   },
   {
    "id": 176,
    "gid": 177,
-   "name": "ledge-s",
+   "name": "ruin-floor",
    "solid": false,
-   "category": "ledge",
-   "hop_dir": "s"
+   "category": "ruin",
+   "group": "ruins"
   },
   {
    "id": 177,
    "gid": 178,
-   "name": "ledge-w",
+   "name": "ruin-floor-mossy",
    "solid": false,
-   "category": "ledge",
-   "hop_dir": "w"
+   "category": "ruin",
+   "group": "ruins"
   },
   {
-   "id": 178,
-   "gid": 179,
-   "name": "water-ford",
-   "solid": false,
-   "category": "water"
-  },
-  {
-   "id": 179,
-   "gid": 180,
-   "name": "tent-ally",
+   "id": 184,
+   "gid": 185,
+   "name": "sign",
    "solid": true,
-   "category": "prop"
+   "category": "prop",
+   "group": "props"
   },
   {
-   "id": 180,
-   "gid": 181,
-   "name": "flag-ally",
+   "id": 185,
+   "gid": 186,
+   "name": "well",
    "solid": true,
-   "category": "prop"
+   "category": "prop",
+   "group": "props"
   },
   {
-   "id": 181,
-   "gid": 182,
+   "id": 186,
+   "gid": 187,
+   "name": "boulder",
+   "solid": true,
+   "category": "prop",
+   "group": "props"
+  },
+  {
+   "id": 187,
+   "gid": 188,
+   "name": "rocks-small",
+   "solid": true,
+   "category": "prop",
+   "group": "props"
+  },
+  {
+   "id": 188,
+   "gid": 189,
+   "name": "lamp-post",
+   "solid": true,
+   "category": "prop",
+   "group": "props"
+  },
+  {
+   "id": 189,
+   "gid": 190,
+   "name": "barrel",
+   "solid": true,
+   "category": "prop",
+   "group": "props"
+  },
+  {
+   "id": 190,
+   "gid": 191,
+   "name": "crate",
+   "solid": true,
+   "category": "prop",
+   "group": "props"
+  },
+  {
+   "id": 191,
+   "gid": 192,
+   "name": "flower-bed",
+   "solid": true,
+   "category": "prop",
+   "group": "props"
+  },
+  {
+   "id": 192,
+   "gid": 193,
    "name": "waymark",
    "solid": true,
-   "category": "prop"
+   "category": "prop",
+   "group": "props"
+  },
+  {
+   "id": 193,
+   "gid": 194,
+   "name": "campfire",
+   "solid": true,
+   "category": "prop",
+   "group": "props"
+  },
+  {
+   "id": 194,
+   "gid": 195,
+   "name": "tent-f1",
+   "solid": true,
+   "category": "prop",
+   "group": "props"
+  },
+  {
+   "id": 195,
+   "gid": 196,
+   "name": "tent-f2",
+   "solid": true,
+   "category": "prop",
+   "group": "props"
+  },
+  {
+   "id": 196,
+   "gid": 197,
+   "name": "flag-f1",
+   "solid": true,
+   "category": "prop",
+   "group": "props"
+  },
+  {
+   "id": 197,
+   "gid": 198,
+   "name": "flag-f2",
+   "solid": true,
+   "category": "prop",
+   "group": "props"
+  },
+  {
+   "id": 198,
+   "gid": 199,
+   "name": "tent-ally",
+   "solid": true,
+   "category": "prop",
+   "group": "props"
+  },
+  {
+   "id": 199,
+   "gid": 200,
+   "name": "flag-ally",
+   "solid": true,
+   "category": "prop",
+   "group": "props"
+  },
+  {
+   "id": 200,
+   "gid": 201,
+   "name": "marker-collision-red",
+   "solid": true,
+   "category": "marker",
+   "group": "markers"
+  },
+  {
+   "id": 201,
+   "gid": 202,
+   "name": "marker-above-yellow",
+   "solid": false,
+   "category": "marker",
+   "group": "markers"
+  },
+  {
+   "id": 202,
+   "gid": 203,
+   "name": "marker-sight-orange",
+   "solid": false,
+   "category": "marker",
+   "group": "markers"
+  },
+  {
+   "id": 208,
+   "gid": 209,
+   "name": "obj-tower",
+   "solid": false,
+   "category": "object-marker",
+   "group": "markers"
+  },
+  {
+   "id": 209,
+   "gid": 210,
+   "name": "obj-zone-boss-entrance",
+   "solid": false,
+   "category": "object-marker",
+   "group": "markers"
+  },
+  {
+   "id": 210,
+   "gid": 211,
+   "name": "obj-final-boss-gate",
+   "solid": false,
+   "category": "object-marker",
+   "group": "markers"
+  },
+  {
+   "id": 211,
+   "gid": 212,
+   "name": "obj-camp-f1",
+   "solid": false,
+   "category": "object-marker",
+   "group": "markers"
+  },
+  {
+   "id": 212,
+   "gid": 213,
+   "name": "obj-camp-f2",
+   "solid": false,
+   "category": "object-marker",
+   "group": "markers"
+  },
+  {
+   "id": 213,
+   "gid": 214,
+   "name": "obj-safe-house",
+   "solid": false,
+   "category": "object-marker",
+   "group": "markers"
+  },
+  {
+   "id": 214,
+   "gid": 215,
+   "name": "obj-mob-spawn",
+   "solid": false,
+   "category": "object-marker",
+   "group": "markers"
+  },
+  {
+   "id": 215,
+   "gid": 216,
+   "name": "obj-roaming-miniboss",
+   "solid": false,
+   "category": "object-marker",
+   "group": "markers"
   }
  ]
 }
