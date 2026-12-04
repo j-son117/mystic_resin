@@ -1,4 +1,5 @@
 #include "Game.h"
+#include "ChestLoader.h"
 #include <SDL_image.h>
 #include <iostream>
 #include <cmath>
@@ -43,6 +44,10 @@ bool Game::init(const std::string& title, int width, int height) {
         std::cerr << "Failed to load main_world.tmj\n";
         return false;
     }
+
+    // Chests live in the map's "chests" object layer. Missing chests are not fatal.
+    if (!loadChests("assets/maps/main_world.tmj", m_chests)) std::cerr << "Warning: chests not loaded\n";
+    std::cout << "Loaded " << m_chests.all().size() << " chests\n";
 
     // Start the player at the centre of the map. Position is the centre of the feet box, in pixels.
     m_player.setPosition({ m_tileMap.widthInTiles()  * 0.5f * TileMap::TILE_SIZE,
@@ -120,6 +125,14 @@ void Game::handleEvents() {
         if (event.type == SDL_CONTROLLERBUTTONDOWN && event.cbutton.button == SDL_CONTROLLER_BUTTON_B) {
             m_runTogglePending = true;
         }
+        // Interact / open: E or Enter, or Y / Triangle on a gamepad. One press = one try.
+        if (event.type == SDL_KEYDOWN && !event.key.repeat &&
+            (event.key.keysym.sym == SDLK_e || event.key.keysym.sym == SDLK_RETURN)) {
+            m_interactPending = true;
+        }
+        if (event.type == SDL_CONTROLLERBUTTONDOWN && event.cbutton.button == SDL_CONTROLLER_BUTTON_Y) {
+            m_interactPending = true;
+        }
         if (event.type == SDL_CONTROLLERDEVICEADDED && !m_controller) {
             m_controller = SDL_GameControllerOpen(event.cdevice.which);
         }
@@ -189,6 +202,42 @@ void Game::tick(float dt) {
     m_meleeFlash = std::max(0.0f, m_meleeFlash - dt);
 
     m_projectiles.update(dt, m_tileMap);
+
+    // Open a chest: only when we are not in the middle of an attack.
+    if (m_interactPending && m_player.phase() == ActionPhase::None) {
+        if (const Chest* opened = m_chests.tryOpenNear(m_player.position())) onChestOpened(*opened);
+    }
+    m_interactPending = false;
+}
+
+void Game::onChestOpened(const Chest& chest) {
+    // The chest has already switched to its "open" sprite and can never open again.
+    // TODO (reward code): roll chest.lootTable and give the player the result.
+    std::cout << "Opened " << chest.id << " (loot table: " << chest.lootTable << ", zone " << chest.zoneId << ")\n";
+}
+
+void Game::renderChests() {
+    const int screenW = m_windowWidth, screenH = m_windowHeight;
+    const int openable = m_chests.nearestOpenable(m_player.position());   // chest to hint, or -1
+    int index = 0;
+    for (const Chest& c : m_chests.all()) {
+        const int wx = static_cast<int>(c.pos.x) - TileMap::TILE_SIZE / 2;
+        const int wy = static_cast<int>(c.pos.y) - TileMap::TILE_SIZE / 2;
+        if (wx + TileMap::TILE_SIZE < m_cameraX || wy + TileMap::TILE_SIZE < m_cameraY ||
+            wx > m_cameraX + screenW || wy > m_cameraY + screenH) { ++index; continue; }   // off screen
+
+        m_tileMap.drawTile(m_renderer, c.tile(), wx, wy, m_cameraX, m_cameraY);
+
+        if (index == openable) {   // little bobbing marker: "you can open this"
+            const int bob = static_cast<int>(std::lround(std::sin(SDL_GetTicks() / 150.0) * 2.0));
+            SDL_Rect arrow { wx + TileMap::TILE_SIZE / 2 - 4 - m_cameraX, wy - 10 + bob - m_cameraY, 8, 8 };
+            SDL_SetRenderDrawColor(m_renderer, 255, 255, 255, 255);
+            SDL_RenderFillRect(m_renderer, &arrow);
+            SDL_SetRenderDrawColor(m_renderer, 20, 20, 20, 255);
+            SDL_RenderDrawRect(m_renderer, &arrow);
+        }
+        ++index;
+    }
 }
 
 void Game::updateCamera() {
@@ -210,6 +259,7 @@ void Game::updateCamera() {
 void Game::render() {
     SDL_RenderClear(m_renderer);
     m_tileMap.render(m_renderer, m_cameraX, m_cameraY);
+    renderChests();   // chests are drawn under the player, so you can walk over them
 
     // --- Player sprite ---
     // The sheet only has 4 facing rows, so a diagonal aim uses the nearest one.

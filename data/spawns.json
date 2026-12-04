@@ -1,0 +1,74 @@
+{
+  "_readme": "Spawn tuning (placeholders). Camps: every kill the player makes is answered by swarm_multiplier spawns at the camp's next interval, up to (zone number x its normal population) when cap_mult_from_zone is true, else swarm_cap_mult x. Resting at an allied camp resets the swarm. Open-world spawns are fixed world_spawn points on the map (see the spawns layer), filled at the start and after every rest.",
+  "tuning": {
+    "interval_seconds": 20,
+    "swarm_multiplier": 2,
+    "swarm_cap_mult": 3.0,
+    "cap_mult_from_zone": true,
+    "activate_tiles": 45,
+    "min_player_dist_tiles": 12,
+    "placement_tries": 12
+  },
+  "war": {
+    "_readme": "The faction war, played out as maths while the player is away (placeholders to tune). Fronts: 'attacker' is the zone whose faction besieges the 'defender' zone, along their shared border. Zone 4 and zone 5 are both necromancers and zone 6 and zone 3 are both dark mages, so those borders have no front. Miniboss culling is not part of the war. Attacks are marches: a squad walks from its camp via the front to the enemy camp at squad_speed_tiles, fights on arrival, and the survivors walk home.",
+    "tuning": {
+      "skirmish_seconds": 45,
+      "front_chance": 0.8,
+      "squad_share": 1.0,
+      "defender_bonus": 1.2,
+      "loser_casualty": 0.3,
+      "winner_casualty": 0.1,
+      "level_bias": 10,
+      "level_over_zone": 15,
+      "max_level": 100,
+      "wins_per_elite": 2,
+      "front_focus_tiles": 10,
+      "squad_speed_tiles": 3,
+      "war_xp_weight": 0.5
+    },
+    "fronts": [
+      {
+        "attacker": 4,
+        "defender": 3
+      },
+      {
+        "attacker": 6,
+        "defender": 5
+      }
+    ]
+  },
+  "wildlife": {
+    "_readme": "Read by tools/place_wildlife.py (not by the game). Zone 2 wildlife scales across the zone's level band; wildlife in every other zone is fixed at level_outside_zone2. Each unit has a weight (how common), a roam mode ('share' = roam_share of them wander, 'always', 'never') and its own leash.",
+    "level_outside_zone2": 10,
+    "roam_share": 0.4,
+    "roam_share_zone2": 0.6,
+    "leash_tiles": 8,
+    "points_per_zone": 65,
+    "units": [
+      {
+        "unit": "wild_bear",
+        "weight": 25,
+        "roam": "share",
+        "leash_tiles": 8
+      },
+      {
+        "unit": "wild_lion",
+        "weight": 20,
+        "roam": "share",
+        "leash_tiles": 10
+      },
+      {
+        "unit": "wild_eagle",
+        "weight": 20,
+        "roam": "always",
+        "leash_tiles": 18
+      },
+      {
+        "unit": "wild_snake",
+        "weight": 35,
+        "roam": "never",
+        "leash_tiles": 0
+      }
+    ]
+  }
+}

@@ -5,6 +5,7 @@
 #include "TileMap.h"
 #include "Player.h"
 #include "Projectile.h"
+#include "Chest.h"
 
 // Game owns the SDL window/renderer and drives the main loop.
 // Later systems (Map, Player, BattleSystem, EventScheduler, SaveManager)
@@ -29,6 +30,8 @@ private:
     void handleEvents();
     void updateCamera();
     void render();
+    void renderChests();
+    void onChestOpened(const Chest& chest);   // <- reward code goes here
 
     TileMap m_tileMap;
     SDL_Window*   m_window   = nullptr;
@@ -44,6 +47,9 @@ private:
     bool             m_mouseAim = false; // toggled with M
     bool             m_runTogglePending = false; // set by an event, consumed by the next tick
     SDL_GameController* m_controller = nullptr;  // first connected gamepad, if any
+
+    ChestSystem m_chests;                 // chests on the map (passable; opened with E / gamepad Y)
+    bool        m_interactPending = false; // set by an event, consumed by the next tick (like the run toggle)
 
     // Debug: remember the last melee swing so we can see it on screen for a moment.
     float m_meleeFlash = 0.0f;

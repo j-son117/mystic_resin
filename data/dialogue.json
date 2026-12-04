@@ -1,0 +1,249 @@
+{
+  "_readme": "Placeholder lines - edit freely. 'lines' = default; 'variants' are checked top to bottom, first whose 'when' matches wins. when keys: level_min, towers_cleared_min, chests_opened_min, flag. Gate entries ask 'prompt' with Yes/No; yes -> 'yes', no -> 'no', afterwards 'remembered'.",
+  "gate_N285": {
+    "speaker": "Knight",
+    "prompt": [
+      "Halt, traveller. Beyond here the land grows far more dangerous.",
+      "Are you sure you want to go this way?"
+    ],
+    "yes": [
+      "Then may fortune walk with you."
+    ],
+    "no": [
+      "Wise. Prepare, and return when ready."
+    ],
+    "remembered": [
+      "You again. The way is open - stay alive."
+    ]
+  },
+  "gate_E215": {
+    "speaker": "Knight",
+    "prompt": [
+      "Halt, traveller. Beyond here the land grows far more dangerous.",
+      "Are you sure you want to go this way?"
+    ],
+    "yes": [
+      "Then may fortune walk with you."
+    ],
+    "no": [
+      "Wise. Prepare, and return when ready."
+    ],
+    "remembered": [
+      "You again. The way is open - stay alive."
+    ]
+  },
+  "gate_E300": {
+    "speaker": "Knight",
+    "prompt": [
+      "Halt, traveller. Beyond here the land grows far more dangerous.",
+      "Are you sure you want to go this way?"
+    ],
+    "yes": [
+      "Then may fortune walk with you."
+    ],
+    "no": [
+      "Wise. Prepare, and return when ready."
+    ],
+    "remembered": [
+      "You again. The way is open - stay alive."
+    ]
+  },
+  "gate_S290": {
+    "speaker": "Knight",
+    "prompt": [
+      "Halt, traveller. Beyond here the land grows far more dangerous.",
+      "Are you sure you want to go this way?"
+    ],
+    "yes": [
+      "Then may fortune walk with you."
+    ],
+    "no": [
+      "Wise. Prepare, and return when ready."
+    ],
+    "remembered": [
+      "You again. The way is open - stay alive."
+    ]
+  },
+  "gate_S175": {
+    "speaker": "Knight",
+    "prompt": [
+      "Halt, traveller. Beyond here the land grows far more dangerous.",
+      "Are you sure you want to go this way?"
+    ],
+    "yes": [
+      "Then may fortune walk with you."
+    ],
+    "no": [
+      "Wise. Prepare, and return when ready."
+    ],
+    "remembered": [
+      "You again. The way is open - stay alive."
+    ]
+  },
+  "gate_W305": {
+    "speaker": "Knight",
+    "prompt": [
+      "Halt, traveller. Beyond here the land grows far more dangerous.",
+      "Are you sure you want to go this way?"
+    ],
+    "yes": [
+      "Then may fortune walk with you."
+    ],
+    "no": [
+      "Wise. Prepare, and return when ready."
+    ],
+    "remembered": [
+      "You again. The way is open - stay alive."
+    ]
+  },
+  "camp_knight_z3": {
+    "speaker": "Knight",
+    "lines": [
+      "Welcome to the Zone 3 camp. Rest easy - the guards hold this ground."
+    ],
+    "variants": [
+      {
+        "when": {
+          "towers_cleared_min": 1
+        },
+        "lines": [
+          "You've cleared a tower? The camp is talking about you."
+        ]
+      },
+      {
+        "when": {
+          "chests_opened_min": 5
+        },
+        "lines": [
+          "Found some ruin chests, have you? Good eyes."
+        ]
+      }
+    ]
+  },
+  "camp_knight_z4": {
+    "speaker": "Knight",
+    "lines": [
+      "Welcome to the Zone 4 camp. Rest easy - the guards hold this ground."
+    ],
+    "variants": [
+      {
+        "when": {
+          "towers_cleared_min": 1
+        },
+        "lines": [
+          "You've cleared a tower? The camp is talking about you."
+        ]
+      },
+      {
+        "when": {
+          "chests_opened_min": 5
+        },
+        "lines": [
+          "Found some ruin chests, have you? Good eyes."
+        ]
+      }
+    ]
+  },
+  "camp_knight_z5": {
+    "speaker": "Knight",
+    "lines": [
+      "Welcome to the Zone 5 camp. Rest easy - the guards hold this ground."
+    ],
+    "variants": [
+      {
+        "when": {
+          "towers_cleared_min": 1
+        },
+        "lines": [
+          "You've cleared a tower? The camp is talking about you."
+        ]
+      },
+      {
+        "when": {
+          "chests_opened_min": 5
+        },
+        "lines": [
+          "Found some ruin chests, have you? Good eyes."
+        ]
+      }
+    ]
+  },
+  "camp_knight_z6": {
+    "speaker": "Knight",
+    "lines": [
+      "Welcome to the Zone 6 camp. Rest easy - the guards hold this ground."
+    ],
+    "variants": [
+      {
+        "when": {
+          "towers_cleared_min": 1
+        },
+        "lines": [
+          "You've cleared a tower? The camp is talking about you."
+        ]
+      },
+      {
+        "when": {
+          "chests_opened_min": 5
+        },
+        "lines": [
+          "Found some ruin chests, have you? Good eyes."
+        ]
+      }
+    ]
+  },
+  "town_mage": {
+    "speaker": "Mage",
+    "lines": [
+      "Magic is patience made visible."
+    ]
+  },
+  "town_knight": {
+    "speaker": "Knight",
+    "lines": [
+      "A knight's strength is the shield, not the sword."
+    ]
+  },
+  "town_rogue": {
+    "speaker": "Rogue",
+    "lines": [
+      "Keep your coin purse close. Not that I'd know why."
+    ]
+  },
+  "town_villager_1": {
+    "speaker": "Villager",
+    "lines": [
+      "Lovely weather for an adventure."
+    ]
+  },
+  "town_villager_2": {
+    "speaker": "Villager",
+    "lines": [
+      "My cousin swears there are towers on the lakes."
+    ]
+  },
+  "town_villager_3": {
+    "speaker": "Villager",
+    "lines": [
+      "Mind the ruins, they say chests hide in them."
+    ]
+  },
+  "town_villager_4": {
+    "speaker": "Villager",
+    "lines": [
+      "Back when I was young... never mind."
+    ]
+  },
+  "border_N190": {
+    "speaker": "Knight",
+    "lines": [
+      "The road ahead leads to Zone 3. Stay sharp out there."
+    ]
+  },
+  "border_W215": {
+    "speaker": "Knight",
+    "lines": [
+      "The road ahead leads to Zone 3. Stay sharp out there."
+    ]
+  }
+}

@@ -145,6 +145,13 @@ void TileMap::render(SDL_Renderer* renderer, int cameraX, int cameraY) const {
     }
 }
 
+void TileMap::drawTile(SDL_Renderer* renderer, int tileIndex, int worldX, int worldY, int cameraX, int cameraY) const {
+    if (!m_tilesetTexture || tileIndex < 0 || m_tilesetColumns <= 0) return;
+    SDL_Rect src { (tileIndex % m_tilesetColumns) * TILE_SIZE, (tileIndex / m_tilesetColumns) * TILE_SIZE, TILE_SIZE, TILE_SIZE };
+    SDL_Rect dst { worldX - cameraX, worldY - cameraY, TILE_SIZE, TILE_SIZE };
+    SDL_RenderCopy(renderer, m_tilesetTexture, &src, &dst);
+}
+
 bool TileMap::isWalkable(int tileX, int tileY) const {
     if (tileX < 0 || tileY < 0 || tileX >= m_width || tileY >= m_height) {
         return false; // out of bounds counts as blocked

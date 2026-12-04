@@ -13,6 +13,9 @@ class TileMap : public IWorld {
 
         bool load(SDL_Renderer* renderer, const std::string& mapPath);
         void render(SDL_Renderer* renderer, int cameraX, int cameraY) const;
+        // Draw ONE tile from the tileset (0-based index) with its top-left corner at a world position.
+        // Used for things that aren't part of the ground grid, like chests.
+        void drawTile(SDL_Renderer* renderer, int tileIndex, int worldX, int worldY, int cameraX, int cameraY) const;
         bool isWalkable(int tileX, int tileY) const;
 
         // IWorld: pixel-based queries used by the player and projectiles.

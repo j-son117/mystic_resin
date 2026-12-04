@@ -1,0 +1,33 @@
+{
+  "_readme": "Classes as data. Numbers marked (placeholder) are guesses to tune in playtest. max HP = base_hp + hp_per_level * level.",
+  "damage_types": ["blunt", "stab", "ranged", "fire", "water", "wind", "earth", "poison"],
+  "classes": [
+    {
+      "id": "knight", "name": "Knight",
+      "base_hp": 120, "hp_per_level": 14,
+      "max_energy": 60, "energy_regen": 8, "move_speed": 0.9, "crit_chance": 0.05,
+      "armor_weight": "heavy",
+      "weapon_kinds": ["sword", "mace", "hammer"],
+      "abilities": ["guard", "challenge"],
+      "base_resist": {}
+    },
+    {
+      "id": "rogue", "name": "Rogue",
+      "base_hp": 90, "hp_per_level": 9,
+      "max_energy": 100, "energy_regen": 10, "move_speed": 1.0, "crit_chance": 0.10,
+      "armor_weight": "medium",
+      "weapon_kinds": ["dagger", "bow"],
+      "abilities": ["dodge_roll"],
+      "base_resist": {}
+    },
+    {
+      "id": "mage", "name": "Mage",
+      "base_hp": 70, "hp_per_level": 7,
+      "max_energy": 150, "energy_regen": 12, "move_speed": 0.95, "crit_chance": 0.05,
+      "armor_weight": "robe",
+      "weapon_kinds": ["staff"],
+      "abilities": ["spell_cycle"],
+      "base_resist": {}
+    }
+  ]
+}

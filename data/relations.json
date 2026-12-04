@@ -1,0 +1,47 @@
+{
+  "_readme": "Who attacks whom. 'hostile_to_all' factions (wildlife, a rampaging miniboss) are hostile to every other faction, and every other faction is hostile to them. Other pairs are hostile only if listed. 'player' and 'ally' (the town and allied camps) are friends; the two warring factions F1 and F2 are enemies of each other, of the player and of the allies.",
+  "factions": [
+    {
+      "name": "player"
+    },
+    {
+      "name": "ally"
+    },
+    {
+      "name": "F1"
+    },
+    {
+      "name": "F2"
+    },
+    {
+      "name": "wildlife",
+      "hostile_to_all": true
+    },
+    {
+      "name": "miniboss",
+      "hostile_to_all": true
+    }
+  ],
+  "hostile": [
+    [
+      "F1",
+      "F2"
+    ],
+    [
+      "F1",
+      "player"
+    ],
+    [
+      "F1",
+      "ally"
+    ],
+    [
+      "F2",
+      "player"
+    ],
+    [
+      "F2",
+      "ally"
+    ]
+  ]
+}

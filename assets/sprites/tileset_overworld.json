@@ -1249,6 +1249,22 @@
    "group": "ruins"
   },
   {
+   "id": 178,
+   "gid": 179,
+   "name": "chest-closed",
+   "solid": false,
+   "category": "loot",
+   "group": "ruins"
+  },
+  {
+   "id": 179,
+   "gid": 180,
+   "name": "chest-open",
+   "solid": false,
+   "category": "loot",
+   "group": "ruins"
+  },
+  {
    "id": 184,
    "gid": 185,
    "name": "sign",
